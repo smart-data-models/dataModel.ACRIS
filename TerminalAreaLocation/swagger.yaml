@@ -1,52 +1,83 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    TerminalAreaLocation: 
-      $ref: "https://smart-data-models.github.io/dataModel.ACRIS/TerminalAreaLocation/model.yaml#/TerminalAreaLocation"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.ACRIS/TerminalAreaLocation/swagger.yaml
 info:
-  description:  |
-    Property. The geospatial or geopolitical location of an Airport Terminal building.
   title: TerminalAreaLocation
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - TerminalAreaLocation
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.ACRIS/TerminalAreaLocation/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.ACRIS/TerminalAreaLocation/examples/example-normalized.jsonld"
+  description: Property. The geospatial or geopolitical location of an Airport Terminal building.
+  version: 0.0.1
+externalDocs:
+  description: TerminalAreaLocation data model
+  url: https://github.com/smart-data-models/dataModel.ACRIS/tree/master/TerminalAreaLocation
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getTerminalAreaLocationEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - TerminalAreaLocation
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/TerminalAreaLocation'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.ACRIS/TerminalAreaLocation/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:TerminalAreaLocation:id:DRIT:21733898
+                    type: TerminalAreaLocation
+                    Name: East terminal
+                    AirportLocation:
+                      Latitude: 40.42
+                      Longitude: 3.708
+                      Name: ''
+                      Srid: 4326
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.ACRIS/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.ACRIS/TerminalAreaLocation/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:TerminalAreaLocation:id:BMIE:65800944
+                    type: TerminalAreaLocation
+                    Name:
+                      type: Property
+                      value: East Terminal
+                    AirportLocation:
+                      type: Property
+                      value:
+                        Latitude: 40.42
+                        Longitude: 3.708
+                        Name: ''
+                        Srid: 4326
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.ACRIS/master/context.jsonld
+components:
+  schemas:
+    TerminalAreaLocation:
+      $ref: https://smart-data-models.github.io/dataModel.ACRIS/TerminalAreaLocation/model.yaml#/TerminalAreaLocation

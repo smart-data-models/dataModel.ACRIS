@@ -1,52 +1,79 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    AirportFacility: 
-      $ref: "https://smart-data-models.github.io/dataModel.ACRIS/AirportFacility/model.yaml#/AirportFacility"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.ACRIS/AirportFacility/swagger.yaml
 info:
-  description:  |
-    Property. Information about an Airport as buildings or infrastructure used to provide services.
   title: AirportFacility
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - AirportFacility
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.ACRIS/AirportFacility/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.ACRIS/AirportFacility/examples/example-normalized.jsonld"
+  description: Property. Information about an Airport as buildings or infrastructure used to provide services.
+  version: 0.0.1
+externalDocs:
+  description: AirportFacility data model
+  url: https://github.com/smart-data-models/dataModel.ACRIS/tree/master/AirportFacility
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getAirportFacilityEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - AirportFacility
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/AirportFacility'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.ACRIS/AirportFacility/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:AirportFacility:id:IUXP:30337114
+                    type: AirportFacility
+                    IataCode: BMA
+                    IcaoCode: ESSB
+                    Name: control
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.ACRIS/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.ACRIS/AirportFacility/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:AirportFacility:id:CJKH:90684356
+                    type: AirportFacility
+                    IataCode:
+                      type: Property
+                      value: BMA
+                    IcaoCode:
+                      type: Property
+                      value: ESSB
+                    Name:
+                      type: Property
+                      value: control
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.ACRIS/master/context.jsonld
+components:
+  schemas:
+    AirportFacility:
+      $ref: https://smart-data-models.github.io/dataModel.ACRIS/AirportFacility/model.yaml#/AirportFacility

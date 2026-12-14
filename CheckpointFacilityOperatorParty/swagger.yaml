@@ -1,52 +1,71 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    CheckpointFacilityOperatorParty: 
-      $ref: "https://smart-data-models.github.io/dataModel.ACRIS/CheckpointFacilityOperatorParty/model.yaml#/CheckpointFacilityOperatorParty"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.ACRIS/CheckpointFacilityOperatorParty/swagger.yaml
 info:
-  description:  |
-    Property. Information that describes the Party responsible for the operation of a Checkpoint in an Airport.
   title: CheckpointFacilityOperatorParty
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - CheckpointFacilityOperatorParty
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.ACRIS/CheckpointFacilityOperatorParty/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.ACRIS/CheckpointFacilityOperatorParty/examples/example-normalized.jsonld"
+  description: Property. Information that describes the Party responsible for the operation of a Checkpoint in an Airport.
+  version: 0.0.1
+externalDocs:
+  description: CheckpointFacilityOperatorParty data model
+  url: https://github.com/smart-data-models/dataModel.ACRIS/tree/master/CheckpointFacilityOperatorParty
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getCheckpointFacilityOperatorPartyEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - CheckpointFacilityOperatorParty
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/CheckpointFacilityOperatorParty'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.ACRIS/CheckpointFacilityOperatorParty/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:CheckpointFacilityOperatorParty:id:UUJG:94180190
+                    type: CheckpointFacilityOperatorParty
+                    Name: party1
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.ACRIS/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.ACRIS/CheckpointFacilityOperatorParty/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:CheckpointFacilityOperatorParty:id:FDXK:09072307
+                    type: CheckpointFacilityOperatorParty
+                    Name:
+                      type: Property
+                      value: party1
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.ACRIS/master/context.jsonld
+components:
+  schemas:
+    CheckpointFacilityOperatorParty:
+      $ref: https://smart-data-models.github.io/dataModel.ACRIS/CheckpointFacilityOperatorParty/model.yaml#/CheckpointFacilityOperatorParty

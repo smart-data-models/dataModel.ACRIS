@@ -1,52 +1,75 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    CheckpointFacilityType: 
-      $ref: "https://smart-data-models.github.io/dataModel.ACRIS/CheckpointFacilityType/model.yaml#/CheckpointFacilityType"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.ACRIS/CheckpointFacilityType/swagger.yaml
 info:
-  description:  |
-    Property. Information that describes the classification for a Checkpoint in an Airport. Values are: Security Screening, Customs.
   title: CheckpointFacilityType
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - CheckpointFacilityType
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.ACRIS/CheckpointFacilityType/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.ACRIS/CheckpointFacilityType/examples/example-normalized.jsonld"
+  description: 'Property. Information that describes the classification for a Checkpoint in an Airport. Values are: Security Screening, Customs.'
+  version: 0.0.1
+externalDocs:
+  description: CheckpointFacilityType data model
+  url: https://github.com/smart-data-models/dataModel.ACRIS/tree/master/CheckpointFacilityType
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getCheckpointFacilityTypeEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - CheckpointFacilityType
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/CheckpointFacilityType'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.ACRIS/CheckpointFacilityType/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:CheckpointFacilityType:id:DBOZ:17389826
+                    type: CheckpointFacilityType
+                    Code: code3
+                    Description: ''
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.ACRIS/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.ACRIS/CheckpointFacilityType/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:CheckpointFacilityType:id:UCGJ:56843368
+                    type: CheckpointFacilityType
+                    Code:
+                      type: Property
+                      value: code3
+                    Description:
+                      type: Property
+                      value: ''
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.ACRIS/master/context.jsonld
+components:
+  schemas:
+    CheckpointFacilityType:
+      $ref: https://smart-data-models.github.io/dataModel.ACRIS/CheckpointFacilityType/model.yaml#/CheckpointFacilityType

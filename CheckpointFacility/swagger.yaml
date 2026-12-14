@@ -1,52 +1,163 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    CheckpointFacility: 
-      $ref: "https://smart-data-models.github.io/dataModel.ACRIS/CheckpointFacility/model.yaml#/CheckpointFacility"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.ACRIS/CheckpointFacility/swagger.yaml
 info:
-  description:  |
-    Property. Information about a Checkpoint in an Airport used to provide services. A Checkpoint facility is any facility where customers and passengers turn up and need to be processed, serviced or screened before proceeding to the next stage of their journey. 
   title: CheckpointFacility
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - CheckpointFacility
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.ACRIS/CheckpointFacility/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.ACRIS/CheckpointFacility/examples/example-normalized.jsonld"
+  description: 'Property. Information about a Checkpoint in an Airport used to provide services. A Checkpoint facility is any facility where customers and passengers turn up and need to be processed, serviced or screened before proceeding to the next stage of their journey. '
+  version: 0.0.1
+externalDocs:
+  description: CheckpointFacility data model
+  url: https://github.com/smart-data-models/dataModel.ACRIS/tree/master/CheckpointFacility
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getCheckpointFacilityEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - CheckpointFacility
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/CheckpointFacility'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.ACRIS/CheckpointFacility/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:CheckpointFacility:id:MMJG:16938337
+                    type: CheckpointFacility
+                    Description: control
+                    Identifier: control-1
+                    Name: ''
+                    CheckpointAreaLocation:
+                      Latitude: 40.42
+                      Longitude: 3.708
+                      Name: gate 23
+                      Srid: 0
+                      AirportElevation:
+                        Name: ''
+                        Value: 571.3
+                        AirportElevationUnitOfMeasurement:
+                          Name: Mater
+                      ZoneAreaLocation:
+                        Name: ''
+                        TerminalAreaLocation:
+                          Name: ''
+                          AirportLocation:
+                            Latitude: 40.42
+                            Longitude: 3.708
+                            Name: gate 23
+                            Srid: 534
+                    CheckpointFacilityOperatorParty:
+                      Name: ''
+                    CheckpointFacilityType:
+                      Code: ''
+                      Description: ''
+                    ConcourseFacility:
+                      Identifier: ''
+                      Name: ''
+                      TerminalFacility:
+                        Identifier: terminal 1
+                        Name: ''
+                        AirportFacility:
+                          IataCode: BMA
+                          IcaoCode: ESSB
+                          Name: ''
+                    OperationTimePeriod:
+                      ClosingTime: 23:59:00Z
+                      OpeningTime: 00:00:00Z
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.ACRIS/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.ACRIS/CheckpointFacility/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:CheckpointFacility:id:MGZO:29576657
+                    type: CheckpointFacility
+                    Description:
+                      type: Property
+                      value: control
+                    Identifier:
+                      type: Property
+                      value: control-1
+                    Name:
+                      type: Property
+                      value: ''
+                    CheckpointAreaLocation:
+                      type: Property
+                      value:
+                        Latitude: 8.0
+                        Longitude: 5.1
+                        Name: gate 23
+                        Srid: 0
+                        AirportElevation:
+                          Name: ''
+                          Value: 125.3
+                          AirportElevationUnitOfMeasurement:
+                            Name: Meters
+                        ZoneAreaLocation:
+                          Name: ''
+                          TerminalAreaLocation:
+                            Name: ''
+                            AirportLocation:
+                              Latitude: 40.42
+                              Longitude: 3.708
+                              Name: gate 23
+                              Srid: 534
+                    CheckpointFacilityOperatorParty:
+                      type: Property
+                      value:
+                        Name: ''
+                    CheckpointFacilityType:
+                      type: Property
+                      value:
+                        Code: ''
+                        Description: ''
+                    ConcourseFacility:
+                      type: Property
+                      value:
+                        Identifier: ''
+                        Name: ''
+                        TerminalFacility:
+                          Identifier: terminal-1
+                          Name: ''
+                          AirportFacility:
+                            IataCode: BMA
+                            IcaoCode: ESSB
+                            Name: ''
+                    OperationTimePeriod:
+                      type: Property
+                      value:
+                        ClosingTime: 23:59:00Z
+                        OpeningTime: 00:00:00Z
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.ACRIS/master/context.jsonld
+components:
+  schemas:
+    CheckpointFacility:
+      $ref: https://smart-data-models.github.io/dataModel.ACRIS/CheckpointFacility/model.yaml#/CheckpointFacility

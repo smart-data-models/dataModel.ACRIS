@@ -1,52 +1,177 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    PassengerQueue: 
-      $ref: "https://smart-data-models.github.io/dataModel.ACRIS/PassengerQueue/model.yaml#/PassengerQueue"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.ACRIS/PassengerQueue/swagger.yaml
 info:
-  description:  |
-    Property. Information about the Passenger Party Queue. A line of people waiting to pass through the security checkpoint process.
   title: PassengerQueue
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - PassengerQueue
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.ACRIS/PassengerQueue/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.ACRIS/PassengerQueue/examples/example-normalized.jsonld"
+  description: Property. Information about the Passenger Party Queue. A line of people waiting to pass through the security checkpoint process.
+  version: 0.0.1
+externalDocs:
+  description: PassengerQueue data model
+  url: https://github.com/smart-data-models/dataModel.ACRIS/tree/master/PassengerQueue
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getPassengerQueueEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - PassengerQueue
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/PassengerQueue'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.ACRIS/PassengerQueue/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:PassengerQueue:id:DLSH:49883369
+                    type: PassengerQueue
+                    Identifier: '1'
+                    Name: '1'
+                    CheckpointFacility:
+                      Description: ''
+                      Identifier: 1bdaec90-7a42-11e7-bb31-be2e44b06b34
+                      Name: Checkpoint B
+                      CheckpointAreaLocation:
+                        Latitude: 40.42
+                        Longitude: 3.08
+                        Name: ''
+                        $rid: 0
+                      CheckpointFacilityOperatorParty:
+                        Name: ''
+                      CheckpointFacilityType:
+                        Code: ''
+                        Description: ''
+                      ConcourseFacility:
+                        Identifier: BA/B
+                        Name: Boarding Area B
+                        TerminalFacility:
+                          Identifier: T1
+                          Name: Terminal 1
+                          AirportFacility:
+                            IataCode: SFO
+                            IcaoCode: KSFO
+                            Name: San Francisco International Airport
+                      OperationTimePeriod:
+                        ClosingTime: ''
+                        OpeningTime: ''
+                    PassengerProcess:
+                      Name: ''
+                      PassengerProcessType:
+                        Code: ''
+                        Description: ''
+                    QueueLocation:
+                      Name: ''
+                    QueueStatus:
+                      Name: ''
+                    QueueType:
+                      Code: ''
+                      Description: ''
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.ACRIS/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.ACRIS/PassengerQueue/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:PassengerQueue:id:CFYG:74194684
+                    type: PassengerQueue
+                    Identifier:
+                      type: Property
+                      value: '1'
+                    Name:
+                      type: Property
+                      value: '1'
+                    CheckpointFacility:
+                      type: Property
+                      value:
+                        Description: ''
+                        Identifier: 1bdaec90-7a42-11e7-bb31-be2e44b06b34
+                        Name: Checkpoint B
+                        CheckpointAreaLocation:
+                          Latitude: 40.42
+                          Longitude: 3.708
+                          Name: ''
+                          Srid: 0
+                          AirportElevation:
+                            Name: ''
+                            Value: 3.6
+                            AirportElevationUnitOfMeasurement:
+                              Name: Meters
+                          ZoneAreaLocation:
+                            Name: ''
+                            TerminalAreaLocation:
+                              Name: ''
+                              AirportLocation:
+                                Latitude: 40.42
+                                Longitude: 3.708
+                                Name: Barajas
+                                Srid: 0
+                        CheckpointFacilityOperatorParty:
+                          Name: ''
+                        CheckpointFacilityType:
+                          Code: ''
+                          Description: ''
+                        ConcourseFacility:
+                          Identifier: BA/B
+                          Name: Boarding area B
+                          TerminalFacility:
+                            Identifier: T1
+                            Name: Terminal 1
+                            AirportFacility:
+                              IataCode: SFO
+                              IcaoCode: KSFO
+                              Name: San Francisco Internationl Airport
+                        OperationTimePeriod:
+                          ClosingTime: ''
+                          OpeningTime: ''
+                    PassengerProcess:
+                      type: Property
+                      value:
+                        Name: ''
+                        PassengerProcessType:
+                          Code: ''
+                          Description: ''
+                    QueueLocation:
+                      type: Property
+                      value:
+                        Name: ''
+                    QueueStatus:
+                      type: Property
+                      value:
+                        Name: ''
+                    QueueType:
+                      type: Property
+                      value:
+                        Code: ''
+                        Description: ''
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.ACRIS/master/context.jsonld
+components:
+  schemas:
+    PassengerQueue:
+      $ref: https://smart-data-models.github.io/dataModel.ACRIS/PassengerQueue/model.yaml#/PassengerQueue

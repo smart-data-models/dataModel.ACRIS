@@ -1,5 +1,5 @@
 AirportElevation:
-  description: 'Property. The height of an Airport, above sea level.'
+  description: Property. The height of an Airport, above sea level.
   properties:
     AirportElevationUnitOfMeasurement:
       description: The unit of measure of the height of an Airport above sea level (FT for foot or M for metre).
@@ -38,7 +38,7 @@ AirportElevation:
             type: Property
       description: Unique identifier of the entity
       x-ngsi:
-        type: Property
+        type: Relationship
     type:
       description: It must be equal to AirportElevation.
       enum:
@@ -51,7 +51,7 @@ AirportElevation:
     - type
   type: object
   x-derived-from: https://acris.aero/static/documents/waittimes/ACI-Wait-Times-API-Specification-v1.6.0.1c4ec122da9a.yaml
-  x-disclaimer: 'Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2022 Contributors to Smart Data Models Program'
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
   x-license-url: https://github.com/smart-data-models/dataModel.ACRIS/blob/master/AirportElevation/LICENSE.md
   x-model-schema: https://smart-data-models.github.io/dataModel.ACRIS/AirportElevation/schema.json
   x-model-tags: ACRIS
