@@ -1,5 +1,5 @@
 [![Smart Data Models](https://smartdatamodels.org/wp-content/uploads/2022/01/SmartDataModels_logo.png "Logo")](https://smartdatamodels.org)
-# QueueType
+# QueueType
 Version: 0.0.1
 
 ## Description 
@@ -40,6 +40,8 @@ Link to the [example](https://github.com/smart-data-models/dataModel.ACRIS/blob/
 
 Link to the [example](https://github.com/smart-data-models/dataModel.ACRIS/blob/master/QueueType/examples/example.jsonld.csv) (keyvalues) for NGSI-LD in CSV format
 
+Link to the [example](https://github.com/smart-data-models/dataModel.ACRIS/blob/master/QueueType/examples/example-normalized.json.csv) (normalized) for NGSI-V2 in CSV format
+
 Link to the [example](https://github.com/smart-data-models/dataModel.ACRIS/blob/master/QueueType/examples/example-normalized.jsonld.csv) (normalized) for NGSI-LD in CSV format
 ### Dynamic Examples generation
 
@@ -58,3 +60,9 @@ Link to the [PostgreSQL schema](https://github.com/smart-data-models/dataModel.A
  If you wish to develop your own data model you can start from [contribution manual](https://bit.ly/contribution_manual). Several services have been developed to help with: 
  - [Test data model repository](https://smartdatamodels.org/index.php/data-models-contribution-api/) including the schema and example payloads, etc
  - [Generate PostgreSQL schema](https://smartdatamodels.org/index.php/sql-service/) to help create a table, create type, etc
+
+### Stay up to date
+
+Get the latest updates on the data models on [smartdatamodels.org](https://smartdatamodels.org).
+
+Subscribe to the [newsletter](https://smartdatamodels.org/index.php/subscriptions-page/) to receive the updates by email.
