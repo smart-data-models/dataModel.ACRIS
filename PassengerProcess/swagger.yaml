@@ -1,52 +1,79 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    PassengerProcess: 
-      $ref: "https://smart-data-models.github.io/dataModel.ACRIS/PassengerProcess/model.yaml#/PassengerProcess"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.ACRIS/PassengerProcess/swagger.yaml
 info:
-  description:  |
-    Property. Information about the Passenger Party Process.
   title: PassengerProcess
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - PassengerProcess
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.ACRIS/PassengerProcess/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.ACRIS/PassengerProcess/examples/example-normalized.jsonld"
+  description: Property. Information about the Passenger Party Process.
+  version: 0.0.1
+externalDocs:
+  description: PassengerProcess data model
+  url: https://github.com/smart-data-models/dataModel.ACRIS/tree/master/PassengerProcess
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getPassengerProcessEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - PassengerProcess
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/PassengerProcess'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.ACRIS/PassengerProcess/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:PassengerProcess:id:HARF:66129232
+                    type: PassengerProcess
+                    Name: ''
+                    PassengerProcessType:
+                      Code: code1
+                      Description: ''
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.ACRIS/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.ACRIS/PassengerProcess/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:PassengerProcess:id:YOUE:15643415
+                    type: PassengerProcess
+                    Name:
+                      type: Property
+                      value: ''
+                    PassengerProcessType:
+                      type: Property
+                      value:
+                        Code: code1
+                        Description: ''
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.ACRIS/master/context.jsonld
+components:
+  schemas:
+    PassengerProcess:
+      $ref: https://smart-data-models.github.io/dataModel.ACRIS/PassengerProcess/model.yaml#/PassengerProcess

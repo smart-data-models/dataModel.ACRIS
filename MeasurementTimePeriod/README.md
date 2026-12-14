@@ -9,7 +9,7 @@ Property. The time period over which a Measurement is taken.
 This data model is a mapping of the Passenger Wait Times Standard v1.6.0 of the Airports Council International (ACI) ACRIS data interface standard. Available at https://acris.aero/static/documents/waittimes/ACI-Wait-Times-Standard-API-v1.6.0.12b34cd0213e.pdf
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.ACRIS/MeasurementTimePeriod/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.ACRIS/MeasurementTimePeriod/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.ACRIS/blob/master/MeasurementTimePeriod/doc/spec.md)
 

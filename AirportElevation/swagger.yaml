@@ -1,52 +1,81 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    AirportElevation: 
-      $ref: "https://smart-data-models.github.io/dataModel.ACRIS/AirportElevation/model.yaml#/AirportElevation"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.ACRIS/AirportElevation/swagger.yaml
 info:
-  description:  |
-    Property. The height of an Airport, above sea level.
   title: AirportElevation
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - AirportElevation
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.ACRIS/AirportElevation/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.ACRIS/AirportElevation/examples/example-normalized.jsonld"
+  description: Property. The height of an Airport, above sea level.
+  version: 0.0.1
+externalDocs:
+  description: AirportElevation data model
+  url: https://github.com/smart-data-models/dataModel.ACRIS/tree/master/AirportElevation
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getAirportElevationEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - AirportElevation
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/AirportElevation'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.ACRIS/AirportElevation/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:AirportElevation:id:WOBQ:34953390
+                    type: AirportElevation
+                    Name: ''
+                    Value: 502.8
+                    AirportElevationUnitOfMeasurement:
+                      Name: Meters
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.ACRIS/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.ACRIS/AirportElevation/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:AirportElevation:id:BQPP:71138381
+                    type: AirportElevation
+                    Name:
+                      type: Property
+                      value: ''
+                    Value:
+                      type: Property
+                      value: 400.6
+                    AirportElevationUnitOfMeasurement:
+                      type: Property
+                      value:
+                        Name: Meters
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.ACRIS/master/context.jsonld
+components:
+  schemas:
+    AirportElevation:
+      $ref: https://smart-data-models.github.io/dataModel.ACRIS/AirportElevation/model.yaml#/AirportElevation

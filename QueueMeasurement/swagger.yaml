@@ -1,52 +1,176 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    QueueMeasurement: 
-      $ref: "https://smart-data-models.github.io/dataModel.ACRIS/QueueMeasurement/model.yaml#/QueueMeasurement"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.ACRIS/QueueMeasurement/swagger.yaml
 info:
-  description:  |
-    Property. Information about the measurements (observations) of particular Measures of a Passenger Queue.
   title: QueueMeasurement
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - QueueMeasurement
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.ACRIS/QueueMeasurement/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.ACRIS/QueueMeasurement/examples/example-normalized.jsonld"
+  description: Property. Information about the measurements (observations) of particular Measures of a Passenger Queue.
+  version: 0.0.1
+externalDocs:
+  description: QueueMeasurement data model
+  url: https://github.com/smart-data-models/dataModel.ACRIS/tree/master/QueueMeasurement
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getQueueMeasurementEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - QueueMeasurement
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/QueueMeasurement'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.ACRIS/QueueMeasurement/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:QueueMeasurement:id:IEQX:79193255
+                    type: QueueMeasurement
+                    Occupancy: 58
+                    ProjectedWaitTime: 544.4
+                    Throughput: 384
+                    WaitTime: 645.9
+                    MeasurementDevice:
+                      Name: ''
+                      MeasurementDeviceLocation:
+                        Name: ''
+                    MeasurementTimePeriod:
+                      EndTime: '2023-03-22T18:59:02Z'
+                    PassengerQueue:
+                      Identifier: '1'
+                      Name: '1'
+                      CheckpointFacility:
+                        Description: ''
+                        Identifier: 1bdaec90-7a42-11e7-bb31-be2e44b06b34
+                        Name: Checkpoint B
+                        CheckpointAreaLocation:
+                          Latitude: 43.02
+                          longitude: 3.08
+                        CheckpointFacilityOperatorParty:
+                          Name: ''
+                        CheckpointFacilityType:
+                          Code: ''
+                          Description: ''
+                        ConcourseFacility:
+                          Identifier: BA/B
+                          Name: Boarding Area B
+                          TerminalFacility:
+                            Identifier: T1
+                            Name: Terminal 1
+                            AirportFacility:
+                              IataCode: SFO
+                              IcaoCode: KSFO
+                              Name: San Francisco InternationalAirport
+                        OperationTimePeriod:
+                          ClosingTime: ''
+                          OpeningTime: ''
+                      PassengerProcess:
+                        Name: ''
+                        PassengerProcessType:
+                          Code: ''
+                          Description: ''
+                      QueueLocation:
+                        Name: ''
+                      QueueStatus:
+                        Name: ''
+                      QueueType:
+                        Code: ''
+                        Description: ''
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.ACRIS/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.ACRIS/QueueMeasurement/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:QueueMeasurement:id:IEQX:79193255
+                    type: QueueMeasurement
+                    Occupancy:
+                      type: Property
+                      value: 58
+                    ProjectedWaitTime:
+                      type: Property
+                      value: 544.4
+                    Throughput:
+                      type: Property
+                      value: 384
+                    WaitTime:
+                      type: Property
+                      value: 645.9
+                    MeasurementDevice:
+                      type: Property
+                      value:
+                        Name: ''
+                        MeasurementDeviceLocation:
+                          Name: ''
+                    MeasurementTimePeriod:
+                      type: Property
+                      value:
+                        EndTime: '2023-03-22T18:59:02Z'
+                    PassengerQueue:
+                      type: Property
+                      value:
+                        Identifier: '1'
+                        Name: '1'
+                        CheckpointFacility:
+                          Description: ''
+                          Identifier: 1bdaec90-7a42-11e7-bb31-be2e44b06b34
+                          Name: Checkpoint B
+                          CheckpointAreaLocation: ''
+                          CheckpointFacilityOperatorParty: ''
+                          CheckpointFacilityType: ''
+                          ConcourseFacility:
+                            Identifier: BA/B
+                            Name: Boarding Area B
+                            TerminalFacility:
+                              Identifier: T1
+                              Name: Terminal 1
+                              AirportFacility:
+                                IataCode: SFO
+                                IcaoCode: KSFO
+                                Name: San Francisco InternationalAirport
+                          OperationTimePeriod:
+                            ClosingTime: ''
+                            OpeningTime: ''
+                        PassengerProcess:
+                          Name: ''
+                          PassengerProcessType:
+                            Code: ''
+                            Description: ''
+                        QueueLocation:
+                          Name: ''
+                        QueueStatus:
+                          Name: ''
+                        QueueType:
+                          Code: ''
+                          Description: ''
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.ACRIS/master/context.jsonld
+components:
+  schemas:
+    QueueMeasurement:
+      $ref: https://smart-data-models.github.io/dataModel.ACRIS/QueueMeasurement/model.yaml#/QueueMeasurement
